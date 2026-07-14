@@ -1,0 +1,2398 @@
+==================
+on: click [doc]
+==================
+
+on click toggle .red on me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (toggle_command
+                (expression
+                  (class_literal))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+on: click call alert [doc]
+==================
+
+on click call alert('You clicked me!')
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (identifier)
+                  (argument_list
+                    (expression
+                      (string))))))))))))
+
+==================
+on: event with params log foo) [doc]
+==================
+
+on anEvent(foo) log foo
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (param_list
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+on: with from [doc]
+==================
+
+on click from #inc
+  increment my textContent
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (expression
+              (id_literal))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)
+                (identifier)))))))))
+
+==================
+on: every [doc]
+==================
+
+on every click add .clicked
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))))))))))
+
+==================
+on: with queue all [doc]
+==================
+
+on click queue all
+  increment :count
+  wait 1s then put it into the next <output/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)))
+            (command_statement
+              (wait_command
+                (time_literal
+                  (duration))))
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (the_expression
+                    (query_literal)))))))))))
+
+==================
+on: with queue none [doc]
+==================
+
+on click queue none
+  log 'clicked'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: with filter [doc]
+==================
+
+on mousedown[button==1] add .clicked
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (filter_clause
+              (expression
+                (comparison_expression
+                  (identifier)
+                  (comparison_operator)
+                  (number))))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))))))))))
+
+==================
+on: with count [doc]
+==================
+
+on click 1
+  log 'first click only'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (count_filter
+              (number))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: with count range [doc]
+==================
+
+on click 2 to 10
+  log 'click'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (count_filter
+              (number)
+              (number))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: with count unbounded [doc]
+==================
+
+on click 11 and on
+  log 'click'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (count_filter
+              (number))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: debounced [doc]
+==================
+
+on keyup debounced at 500ms
+  log 'debounced'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (rate_limit
+              (duration))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: throttled [doc]
+==================
+
+on mousemove throttled at 500ms
+  log 'throttled'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (rate_limit
+              (duration))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: click or touchstart [doc]
+==================
+
+on click or touchstart
+  fetch /example then put it into my innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier)))
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (fetch_command
+                (naked_string)))
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))))))))))
+
+==================
+on: from elsewhere [doc]
+==================
+
+on click from elsewhere
+  remove .active
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (expression
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (remove_command
+                (expression
+                  (class_literal))))))))))
+
+==================
+on: exception handler [doc]
+==================
+
+on click call mightThrow()
+on exception(error) log error
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (identifier)
+                  (argument_list)))))))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (param_list
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+on: mutation [doc]
+==================
+
+on mutation of @foo put "Mutated" into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (attribute_literal)))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+on: intersection [doc]
+==================
+
+on intersection(intersecting) having threshold 0.5
+  if intersecting transition *opacity to 1
+  else transition *opacity to 0
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (param_list
+              (identifier))
+            (having_clause
+              (identifier)
+              (expression
+                (number)))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (identifier))
+                (command_sequence
+                  (command_statement
+                    (transition_command
+                      (transition_inline
+                        (style_property_name
+                          (style_property))
+                        (expression
+                          (number))))))
+                (else_clause
+                  (command_sequence
+                    (command_statement
+                      (transition_command
+                        (transition_inline
+                          (style_property_name
+                            (style_property))
+                          (expression
+                            (number)))))))))))))))
+
+==================
+on: mouseenter and mouseleave [doc]
+==================
+
+on mouseenter add .visible to #help end
+on mouseleave remove .visible from #help end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))
+                (expression
+                  (id_literal)))))))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (remove_command
+                (expression
+                  (class_literal))
+                (expression
+                  (id_literal))))))))))
+
+==================
+on: init remove [doc]
+==================
+
+on click from #inc
+  increment my textContent
+init
+  remove me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (expression
+              (id_literal))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)
+                (identifier))))))
+      (init_feature
+        (feature_body
+          (command_sequence
+            (command_statement
+              (remove_command
+                (expression
+                  (special_identifier))))))))))
+
+==================
+on: def function [doc]
+==================
+
+def waitAndReturn()
+  wait 2s
+  return "I waited..."
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (def_feature
+        (identifier)
+        (param_list)
+        (feature_body
+          (command_sequence
+            (command_statement
+              (wait_command
+                (time_literal
+                  (duration))))
+            (command_statement
+              (return_command
+                (expression
+                  (string))))))))))
+
+==================
+on: def namespaced [doc]
+==================
+
+def utils.increment(i)
+  return i + 1
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (def_feature
+        (dotted_identifier
+          (identifier)
+          (identifier))
+        (param_list
+          (identifier))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (return_command
+                (expression
+                  (math_expression
+                    (identifier)
+                    (number)))))))))))
+
+==================
+on: def with catch [doc]
+==================
+
+def example
+  call mightThrowAnException()
+catch e
+  log e
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (def_feature
+        (identifier)
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (identifier)
+                  (argument_list))))))
+        (catch_block
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (identifier)))))))))))
+
+==================
+on: with finally [doc]
+==================
+
+on click
+  add @disabled to me
+  fetch /example
+  put the result after me
+finally
+  remove @disabled from me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (attribute_literal))
+                (expression
+                  (special_identifier))))
+            (command_statement
+              (fetch_command
+                (naked_string)))
+            (command_statement
+              (put_command
+                (expression
+                  (the_expression
+                    (special_identifier)))
+                (expression
+                  (special_identifier))))))
+        (finally_block
+          (feature_body
+            (command_sequence
+              (command_statement
+                (remove_command
+                  (expression
+                    (attribute_literal))
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+on: js feature top-level [doc]
+==================
+
+js
+  function regexFind(re, group, str) {
+    return new RegExp(re).exec(str)[group];
+  }
+  return { regexFind };
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (js_command
+          (js_body))))))
+
+==================
+on: combined on features [doc]
+==================
+
+on click if true log 'Clicked!'
+on mouseenter log 'Mouse entered!'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (boolean))
+                (command_sequence
+                  (command_statement
+                    (log_command
+                      (expression
+                        (string))))))))))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: with catch [doc]
+==================
+
+on click
+  call mightThrowAnException()
+catch e
+  log e
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (identifier)
+                  (argument_list))))))
+        (catch_block
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (identifier)))))))))))
+
+==================
+on: eventsource multiple handlers [doc]
+==================
+
+eventsource ChatUpdates from http://myserver.com/chat-updates
+  on newMessage as json
+    log it
+  end
+
+  on updateMessage as json
+    log it
+  end
+
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (naked_string)
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+on: event param via detail [ref]
+==================
+
+on anEvent log event.detail.foo
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (special_identifier)
+                  (member_access
+                    (identifier))
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+on: with in class scope [ref]
+==================
+
+on click in .menu-item log 'menu item clicked'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (expression
+              (class_literal))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+on: resize with destructured size [ref]
+==================
+
+on resize(width, height) put `${width} × ${height}` into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (param_list
+              (identifier)
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (backtick_string
+                    (template_substitution
+                      (interpolation_start)
+                      (expression
+                        (identifier))
+                      (interpolation_end))
+                    (template_substitution
+                      (interpolation_start)
+                      (expression
+                        (identifier))
+                      (interpolation_end))))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+init: block [doc]
+==================
+
+init transition my opacity to 100% over 3s
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (init_feature
+        (feature_body
+          (command_sequence
+            (command_statement
+              (transition_command
+                (transition_inline
+                  (style_property_name
+                    (identifier))
+                  (expression
+                    (css_measurement))
+                  (expression
+                    (duration)))))))))))
+
+==================
+init: immediately [doc]
+==================
+
+init immediately
+  log "ready"
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (init_feature
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+def: with params [doc]
+==================
+
+def increment(i)
+  return i + 1
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (def_feature
+        (identifier)
+        (param_list
+          (identifier))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (return_command
+                (expression
+                  (math_expression
+                    (identifier)
+                    (number)))))))))))
+
+==================
+def: with finally [doc]
+==================
+
+def loadExample ()
+  add @disabled to me
+  fetch /example
+  put the result after me
+finally
+  remove @disabled from me
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (def_feature
+        (identifier)
+        (param_list)
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (attribute_literal))
+                (expression
+                  (special_identifier))))
+            (command_statement
+              (fetch_command
+                (naked_string)))
+            (command_statement
+              (put_command
+                (expression
+                  (the_expression
+                    (special_identifier)))
+                (expression
+                  (special_identifier))))))
+        (finally_block
+          (feature_body
+            (command_sequence
+              (command_statement
+                (remove_command
+                  (expression
+                    (attribute_literal))
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+set: feature element-scoped [ref]
+==================
+
+set :count to 0
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number)))))))
+
+==================
+set: feature attribute mark [ref]
+==================
+
+set @data-ready to 'true'
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (attribute_literal))
+          (expression
+            (string)))))))
+
+==================
+set: feature global from attribute [ref]
+==================
+
+set $currentUser to my @data-user-id
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (pronoun_possessive_primary
+              (attribute_literal))))))))
+
+==================
+set: feature with on handler [ref]
+==================
+
+set :count to 0
+on click increment :count then put :count into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (set_feature
+        (expression
+          (identifier))
+        (expression
+          (number)))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)))
+            (command_statement
+              (put_command
+                (expression
+                  (identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+behavior: behavior [doc]
+==================
+
+behavior Removable(removeButton)
+  on click from removeButton
+    remove me
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (behavior_feature
+        (identifier)
+        (param_list
+          (identifier))
+        (behavior_body
+          (on_feature
+            (event_spec
+              (event_binding
+                (event_name
+                  (identifier))
+                (expression
+                  (identifier))))
+            (feature_body
+              (command_sequence
+                (command_statement
+                  (remove_command
+                    (expression
+                      (special_identifier))))))))))))
+
+==================
+behavior: with init [doc]
+==================
+
+behavior Removable(removeButton)
+  init
+    if no removeButton set the removeButton to me
+  end
+  on click from removeButton
+    remove me
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (behavior_feature
+        (identifier)
+        (param_list
+          (identifier))
+        (behavior_body
+          (init_feature
+            (feature_body
+              (command_sequence
+                (command_statement
+                  (if_statement
+                    (expression
+                      (unary_expression
+                        (identifier)))
+                    (command_sequence
+                      (command_statement
+                        (set_command
+                          (expression
+                            (the_expression
+                              (identifier)))
+                          (expression
+                            (special_identifier))))))))))
+          (on_feature
+            (event_spec
+              (event_binding
+                (event_name
+                  (identifier))
+                (expression
+                  (identifier))))
+            (feature_body
+              (command_sequence
+                (command_statement
+                  (remove_command
+                    (expression
+                      (special_identifier))))))))))))
+
+==================
+behavior: install behavior [doc]
+==================
+
+install Removable(removeButton: #close-banner)
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (install_command
+          (identifier)
+          (named_argument_list
+            (named_argument
+              (identifier)
+              (expression
+                (id_literal)))))))))
+
+==================
+behavior: without params [doc]
+==================
+
+behavior Pulsing
+  on click
+    add .pulse
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (behavior_feature
+        (identifier)
+        (behavior_body
+          (on_feature
+            (event_spec
+              (event_binding
+                (event_name
+                  (identifier))))
+            (feature_body
+              (command_sequence
+                (command_statement
+                  (add_command
+                    (expression
+                      (class_literal))))))))))))
+
+==================
+worker: worker [doc]
+==================
+
+worker Incrementer
+  js
+    self.onmessage = function(e) {
+      postMessage(e.data + 1);
+    }
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (worker_feature
+        (identifier)
+        (js_command
+          (js_body))))))
+
+==================
+worker: with external scripts (work: external scripts) [doc]
+==================
+
+worker Miner("/scripts/mine-crypto.js")
+  js
+    var miner = new CryptoMiner();
+    return { miner }
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (worker_feature
+        (identifier)
+        (argument_list
+          (expression
+            (string)))
+        (js_command
+          (js_body))))))
+
+==================
+eventsource: eventsource [doc]
+==================
+
+eventsource ChatUpdates from http://myserver.com/chat-updates
+  on newMessage as json
+    log it
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (naked_string)
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+eventsource: wildcard patterns [ref]
+==================
+
+eventsource Feed from /events
+  on "user.*" as json
+    log it
+  end
+  on "*" as json
+    log it
+  end
+  on "message"
+    log it
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (naked_string)
+        (event_handler
+          (event_name
+            (string))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))
+        (event_handler
+          (event_name
+            (string))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))
+        (event_handler
+          (event_name
+            (string))
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+eventsource: connection options [ref]
+==================
+
+eventsource Feed from /api/stream with credentials with method "POST" with headers {"Authorization": "Bearer abc"}
+  on "update" as json
+    log it
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (naked_string)
+        (string)
+        (object_literal
+          (object_pair
+            (string)
+            (expression
+              (string))))
+        (event_handler
+          (event_name
+            (string))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+eventsource: lifecycle handlers [ref]
+==================
+
+eventsource demo from http://server/demo
+  on message as string
+    put it into #div
+  end
+  on open
+    log "connection opened."
+  end
+  on close
+    log "connection closed."
+  end
+  on error
+    log "handle error here..."
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (naked_string)
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (put_command
+                  (expression
+                    (special_identifier))
+                  (expression
+                    (id_literal)))))))
+        (event_handler
+          (event_name
+            (identifier))
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (string)))))))
+        (event_handler
+          (event_name
+            (identifier))
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (string)))))))
+        (event_handler
+          (event_name
+            (identifier))
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (string)))))))))))
+
+==================
+eventsource: without url [ref]
+==================
+
+eventsource DynamicServer
+  on message as JSON
+    log it
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (eventsource_feature
+        (identifier)
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (special_identifier)))))))))))
+
+==================
+socket: socket [doc]
+==================
+
+socket MySocket ws://myserver.com/example
+  on message as json
+    log message
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (socket_feature
+        (identifier)
+        (naked_string)
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (identifier)))))))))))
+
+==================
+socket: with timeout [doc]
+==================
+
+socket MySocket ws://myserver.com/example with timeout 5s
+  on message as json
+    log message
+  end
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (socket_feature
+        (identifier)
+        (naked_string)
+        (time_literal
+          (duration))
+        (event_handler
+          (event_name
+            (identifier))
+          (identifier)
+          (feature_body
+            (command_sequence
+              (command_statement
+                (log_command
+                  (expression
+                    (identifier)))))))))))
+
+==================
+live: statement (0.9.90) [doc]
+==================
+
+on click
+  live put 'Count: ' + $count into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (live_command
+                (command_statement
+                  (put_command
+                    (expression
+                      (math_expression
+                        (string)
+                        (identifier)))
+                    (expression
+                      (special_identifier))))))))))))
+
+==================
+live: block (0.9.90) [doc]
+==================
+
+live
+  set $total to ($price * $qty)
+  put $total into me
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (math_expression
+                        (identifier)
+                        (identifier)))))))
+            (command_statement
+              (put_command
+                (expression
+                  (identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+live: reactive attribute [ref]
+==================
+
+live set my @data-theme to $theme
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_statement
+            (set_command
+              (expression
+                (pronoun_possessive_primary
+                  (attribute_literal)))
+              (expression
+                (identifier)))))))))
+
+==================
+live: reactive style [ref]
+==================
+
+live set *opacity to $visible and 1 or 0
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_statement
+            (set_command
+              (expression
+                (style_property))
+              (expression
+                (logical_expression
+                  (logical_expression
+                    (identifier)
+                    (number))
+                  (number))))))))))
+
+==================
+live: conditional class [ref]
+==================
+
+live if $active add .on to me else remove .on from me end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_statement
+            (if_statement
+              (expression
+                (identifier))
+              (command_sequence
+                (command_statement
+                  (add_command
+                    (expression
+                      (class_literal))
+                    (expression
+                      (special_identifier)))))
+              (else_clause
+                (command_sequence
+                  (command_statement
+                    (remove_command
+                      (expression
+                        (class_literal))
+                      (expression
+                        (special_identifier)))))))))))))
+
+==================
+live: block with condition [ref]
+==================
+
+live
+  set $subtotal to (#price's value * #qty's value)
+  set $total to ($subtotal + $tax)
+  put '$' + $total into me
+  if $total > 100 add .expensive to me else remove .expensive from me end
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (math_expression
+                        (id_literal)
+                        (possessive_access
+                          (identifier))
+                        (id_literal)
+                        (possessive_access
+                          (identifier))))))))
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (math_expression
+                        (identifier)
+                        (identifier)))))))
+            (command_statement
+              (put_command
+                (expression
+                  (math_expression
+                    (string)
+                    (identifier)))
+                (expression
+                  (special_identifier))))
+            (command_statement
+              (if_statement
+                (expression
+                  (comparison_expression
+                    (identifier)
+                    (comparison_operator)
+                    (number)))
+                (command_sequence
+                  (command_statement
+                    (add_command
+                      (expression
+                        (class_literal))
+                      (expression
+                        (special_identifier)))))
+                (else_clause
+                  (command_sequence
+                    (command_statement
+                      (remove_command
+                        (expression
+                          (class_literal))
+                        (expression
+                          (special_identifier))))))))))))))
+
+==================
+live: independent effects [ref]
+==================
+
+live set $subtotal to (#price's value * #qty's value) end
+live put '$' + $total into me end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (live_command
+          (command_statement
+            (set_command
+              (expression
+                (identifier))
+              (expression
+                (parenthesized_expression
+                  (expression
+                    (math_expression
+                      (id_literal)
+                      (possessive_access
+                        (identifier))
+                      (id_literal)
+                      (possessive_access
+                        (identifier))))))))))
+      (command_statement
+        (live_command
+          (command_statement
+            (put_command
+              (expression
+                (math_expression
+                  (string)
+                  (identifier)))
+              (expression
+                (special_identifier)))))))))
+
+==================
+when: changes (0.9.90) [doc]
+==================
+
+when $source changes set $derived to (it * 2)
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (identifier))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (math_expression
+                        (special_identifier)
+                        (number)))))))))))))
+
+==================
+when: changes multi (0.9.90) [doc]
+==================
+
+when $x or $y changes put it into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (identifier))
+        (expression
+          (identifier))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+when: changes element var (0.9.90) [doc]
+==================
+
+when :count changes put it into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (identifier))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+when: input value changes [ref]
+==================
+
+when #name-input's value changes put it into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (id_literal)
+          (possessive_access
+            (identifier)))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+when: attribute changes [ref]
+==================
+
+when @data-title changes put it into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (attribute_literal))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+when: compound expression changes [ref]
+==================
+
+when (#price's value * #qty's value) changes put '$' + it into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (when_feature
+        (expression
+          (parenthesized_expression
+            (expression
+              (math_expression
+                (id_literal)
+                (possessive_access
+                  (identifier))
+                (id_literal)
+                (possessive_access
+                  (identifier))))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (math_expression
+                    (string)
+                    (special_identifier)))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+bind: to (0.9.90) [doc]
+==================
+
+bind me to $value
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (special_identifier))
+          (expression
+            (identifier)))))))
+
+==================
+bind: and possessive (0.9.90) [doc]
+==================
+
+bind .dark and #dark-toggle's checked
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (class_literal))
+          (expression
+            (id_literal)
+            (possessive_access
+              (identifier))))))))
+
+==================
+bind: with (0.9.90) [doc]
+==================
+
+bind $name with me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (identifier))
+          (expression
+            (special_identifier)))))))
+
+==================
+bind: input to slider [ref]
+==================
+
+bind my value to #slider's value
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (pronoun_possessive_primary
+              (identifier)))
+          (expression
+            (id_literal)
+            (possessive_access
+              (identifier))))))))
+
+==================
+bind: variable to element [ref]
+==================
+
+bind $name to me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (identifier))
+          (expression
+            (special_identifier)))))))
+
+==================
+bind: aria attribute [ref]
+==================
+
+bind @aria-hidden to $isHidden
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (attribute_literal))
+          (expression
+            (identifier)))))))
+
+==================
+bind: element to element [ref]
+==================
+
+bind me to #slider
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (bind_command
+          (expression
+            (special_identifier))
+          (expression
+            (id_literal)))))))
+
+==================
+components: component init caret state [ref]
+==================
+
+init set ^count to 0
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (init_feature
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (number))))))))))
+
+==================
+components: component increment caret [ref]
+==================
+
+on click increment ^count
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)))))))))
+
+==================
+components: component attribute conversion [ref]
+==================
+
+init set ^val to @data-start as Int
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (init_feature
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (attribute_literal)
+                  (as_expression
+                    (identifier)))))))))))
+
+==================
+intercept: basic (intercept: reference basic example) [doc]
+==================
+
+intercept /
+    precache /, /style.css, /app.js as "v1"
+    on /api/* use network-first
+    on *.css, *.js use cache-first
+    on * use stale-while-revalidate
+    offline fallback /offline.html
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (intercept_feature
+        (path_pattern)
+        (precache_clause
+          (path_pattern)
+          (path_pattern)
+          (path_pattern)
+          (string))
+        (route_rule
+          (path_pattern)
+          (strategy))
+        (route_rule
+          (path_pattern)
+          (path_pattern)
+          (strategy))
+        (route_rule
+          (path_pattern)
+          (strategy))
+        (offline_fallback
+          (path_pattern))))))
+
+==================
+intercept: simple offline page (intercept: reference example) [doc]
+==================
+
+intercept /
+    precache /, /offline.html, /style.css as "v1"
+    on * use network-first
+    offline fallback /offline.html
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (intercept_feature
+        (path_pattern)
+        (precache_clause
+          (path_pattern)
+          (path_pattern)
+          (path_pattern)
+          (string))
+        (route_rule
+          (path_pattern)
+          (strategy))
+        (offline_fallback
+          (path_pattern))))))
+
+==================
+intercept: API-heavy app (intercept: reference example) [doc]
+==================
+
+intercept /
+    precache / as "app-v3"
+    on /api/* use network-first
+    on *.css, *.js, *.woff2, *.png use cache-first
+    on * use stale-while-revalidate
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (intercept_feature
+        (path_pattern)
+        (precache_clause
+          (path_pattern)
+          (string))
+        (route_rule
+          (path_pattern)
+          (strategy))
+        (route_rule
+          (path_pattern)
+          (path_pattern)
+          (path_pattern)
+          (path_pattern)
+          (strategy))
+        (route_rule
+          (path_pattern)
+          (strategy))))))
+
+==================
+intercept: scoped docs site (intercept: reference example) [doc]
+==================
+
+intercept /docs
+    precache /docs as "docs-v1"
+    on * use cache-first
+    offline fallback /docs/offline.html
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (intercept_feature
+        (path_pattern)
+        (precache_clause
+          (path_pattern)
+          (string))
+        (route_rule
+          (path_pattern)
+          (strategy))
+        (offline_fallback
+          (path_pattern))))))
+
+==================
+cookbook: on with in modifier [doc]
+==================
+
+on every htmx:beforeSend in <button:not(.no-disable)/>
+  tell it
+    toggle [@disabled='true'] until htmx:afterOnLoad
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (colon_identifier
+                (identifier)
+                (identifier)))
+            (expression
+              (query_literal))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (tell_command
+                (expression
+                  (special_identifier))
+                (command_sequence
+                  (command_statement
+                    (toggle_command
+                      (expression
+                        (attribute_query_literal
+                          (attribute_name)
+                          (expression
+                            (string))))
+                      (event_name
+                        (colon_identifier
+                          (identifier)
+                          (identifier))))))))))))))

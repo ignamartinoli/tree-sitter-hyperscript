@@ -1,0 +1,39 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "hyperscript",
+      "camelcase": "Hyperscript",
+      "title": "Hyperscript",
+      "scope": "source.hyperscript",
+      "file-types": [
+        "_hs"
+      ],
+      "injection-regex": "^hyperscript$",
+      "class-name": "TreeSitterHyperscript"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Hyperscript grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "ignamartinoli",
+        "email": "ignamartinoli@proton.me"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-hyperscript"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

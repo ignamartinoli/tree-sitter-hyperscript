@@ -1,0 +1,325 @@
+==================
+smoke: empty input [orig]
+==================
+
+
+
+---
+
+(source_file)
+
+==================
+smoke: semicolons only [orig]
+==================
+
+;;
+
+---
+
+(source_file)
+
+==================
+smoke: comment [orig]
+==================
+
+-- this is a comment
+log "Yep, that was a comment"
+
+---
+
+(source_file
+  (comment)
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (string)))))))
+
+==================
+smoke: blank lines and semicolons [orig]
+==================
+
+set x to 1
+
+;
+log x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)))))))
+
+==================
+smoke: leading separators [orig]
+==================
+
+;
+;set x to 1
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number)))))))
+
+==================
+smoke: multi-feature [orig]
+==================
+
+on click add .clicked end
+on mouseenter log "entered"
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal)))))))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+smoke: multi-command [orig]
+==================
+
+set x to 10
+log x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)))))))
+
+==================
+smoke: then separator [orig]
+==================
+
+log "Hello" then log "World"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (string))))
+      (command_statement
+        (log_command
+          (expression
+            (string)))))))
+
+==================
+smoke: feature with end [orig]
+==================
+
+on click
+  log "Clicked!"
+end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+smoke: double-dash comment without space (grammar: -- token needs no trailing ws) [orig]
+==================
+
+--tight comment
+log x
+
+---
+
+(source_file
+  (comment)
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (identifier)))))))
+
+==================
+smoke: slash-slash is not a comment (grammar: only -- comments) [orig]
+:error
+==================
+
+// not a comment
+log x
+
+---
+
+==================
+smoke: block comment not supported (grammar: only -- comments) [orig]
+:error
+==================
+
+/* block */
+log x
+
+---
+
+==================
+smoke: mixed then and semicolon and newline separators [orig]
+==================
+
+set x to 1 then set y to 2
+set z to 3; log z
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)))))))
+
+==================
+smoke: js body with end inside string (scanner: end allowed in strings) [orig]
+==================
+
+on click
+  js
+    return "the end";
+  end
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (js_command
+                (js_body)))))))))
+
+==================
+smoke: event name with colons (colon_identifier) [orig]
+==================
+
+on htmx:afterSettle add .ready
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (colon_identifier
+                (identifier)
+                (identifier)))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))))))))))
+
+==================
+smoke: class name with hyphens (class_literal) [orig]
+==================
+
+add .my-cool-class to me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (add_command
+          (expression
+            (class_literal))
+          (expression
+            (special_identifier)))))))

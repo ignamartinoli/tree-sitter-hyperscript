@@ -1,0 +1,4087 @@
+==================
+as: Int [doc]
+==================
+
+get the (value of the next <input/>) as an Int
+increment it
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (call_command
+          (expression
+            (the_expression
+              (parenthesized_expression
+                (expression
+                  (of_expression
+                    (identifier)
+                    (the_expression
+                      (query_literal))))))
+            (as_expression
+              (identifier)))))
+      (command_statement
+        (generic_command
+          (identifier)
+          (special_identifier))))))
+
+==================
+as: String [doc]
+==================
+
+log 10 as String
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (number)
+            (as_expression
+              (identifier))))))))
+
+==================
+as: Float [doc]
+==================
+
+log "10.3" as Float
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (string)
+            (as_expression
+              (identifier))))))))
+
+==================
+as: Number [doc]
+==================
+
+set n to value as Number
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (as_expression
+              (identifier))))))))
+
+==================
+as: Date [doc]
+==================
+
+set d to value as Date
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (as_expression
+              (identifier))))))))
+
+==================
+as: Array [doc]
+==================
+
+set a to x as Array
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (as_expression
+              (identifier))))))))
+
+==================
+as: pipe chained conversions [ref]
+==================
+
+log #myForm as Values | JSONString
+log #myForm as Values | FormEncoded
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (id_literal)
+            (as_expression
+              (identifier)
+              (identifier)))))
+      (command_statement
+        (log_command
+          (expression
+            (id_literal)
+            (as_expression
+              (identifier)
+              (identifier))))))))
+
+==================
+async: expression) [doc]
+==================
+
+on click call handleAPromise(async waitThenReturn10())
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (identifier)
+                  (argument_list
+                    (expression
+                      (unary_expression
+                        (identifier)
+                        (argument_list)))))))))))))
+
+==================
+attribute-ref: attribute literal bare [doc]
+==================
+
+on click put @foo into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (attribute_literal))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+attribute-ref: attribute literal in query [doc]
+==================
+
+on click toggle [@foo='bar']
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (toggle_command
+                (expression
+                  (attribute_query_literal
+                    (attribute_name)
+                    (expression
+                      (string))))))))))))
+
+==================
+attribute-ref: attribute query in for [doc]
+==================
+
+for anchor in [@href]
+  log anchor@href
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (repeat_statement
+          (identifier)
+          (expression
+            (attribute_query_literal
+              (attribute_name)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier)
+                  (attr_access
+                    (attribute_name)))))))))))
+
+==================
+attribute-ref: attribute read via of [ref]
+==================
+
+set x to the @data-x of #other
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (of_expression
+              (the_expression
+                (attribute_literal))
+              (id_literal))))))))
+
+==================
+attribute-ref: add valued attribute [ref]
+==================
+
+on click add @type='submit'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (attribute_literal))))))))))
+
+==================
+attribute-ref: set attribute via possessive [ref]
+==================
+
+on click set my @type to 'submit'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (pronoun_possessive_primary
+                    (attribute_literal)))
+                (expression
+                  (string))))))))))
+
+==================
+beep: before query in expression [ref]
+==================
+
+add .highlighted to the <p/> in beep! <div.highlight/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (add_command
+          (expression
+            (class_literal))
+          (expression
+            (the_expression
+              (query_literal))
+            (in_expression
+              (beep_expression
+                (query_literal)))))))))
+
+==================
+beep: wrapping whole expression [ref]
+==================
+
+add .highlighted to beep! the <p/> in <div.highlight/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (add_command
+          (expression
+            (class_literal))
+          (expression
+            (beep_expression
+              (the_expression
+                (query_literal))
+              (in_expression
+                (query_literal)))))))))
+
+==================
+block-literal: block literal [doc]
+==================
+
+set strs to ["a", "ab", "abc"]
+set lens to strs.map( \ s -> s.length )
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (array_literal
+              (expression
+                (string))
+              (expression
+                (string))
+              (expression
+                (string))))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (member_access
+              (identifier))
+            (argument_list
+              (expression
+                (block_literal
+                  (identifier)
+                  (expression
+                    (identifier)
+                    (member_access
+                      (identifier))))))))))))
+
+==================
+block-literal: block literal no params [doc]
+==================
+
+set fn to \ -> 42
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (block_literal
+              (expression
+                (number)))))))))
+
+==================
+block-literal: block literal two params [doc]
+==================
+
+set fn to \ x, y -> x + y
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (block_literal
+              (identifier)
+              (identifier)
+              (expression
+                (math_expression
+                  (identifier)
+                  (identifier))))))))))
+
+==================
+block-literal: block literal as callback argument [ref]
+==================
+
+on click setTimeout(\->console.log('called!'), 1000)
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (invocation_command
+                (identifier)
+                (argument_list
+                  (expression
+                    (block_literal
+                      (expression
+                        (identifier)
+                        (member_access
+                          (identifier))
+                        (argument_list
+                          (expression
+                            (string))))))
+                  (expression
+                    (number)))))))))))
+
+==================
+class-reference: class literal [doc]
+==================
+
+on click put 'Clicked!' into .example.innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (class_literal)
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+class-reference: dynamic class [doc]
+==================
+
+on click toggle .{myClass}
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (toggle_command
+                (expression
+                  (templated_class_literal
+                    (expression
+                      (identifier))))))))))))
+
+==================
+closest: query [doc]
+==================
+
+on click add .clicked to the closest <section/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))
+                (expression
+                  (the_expression
+                    (closest_expression
+                      (query_literal))))))))))))
+
+==================
+closest: parent [doc]
+==================
+
+on click log the closest parent <div/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (closest_expression
+                      (query_literal))))))))))))
+
+==================
+closest: attribute [doc]
+==================
+
+on click log the closest @data-example
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (closest_expression
+                      (attribute_literal))))))))))))
+
+==================
+closest: without the [doc]
+==================
+
+log closest <section/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (closest_expression
+              (query_literal))))))))
+
+==================
+closest: to expression [ref]
+==================
+
+on click add .clicked to the closest <div/> to the parentElement of me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))
+                (expression
+                  (the_expression
+                    (closest_expression
+                      (query_literal)
+                      (of_expression
+                        (the_expression
+                          (identifier))
+                        (special_identifier)))))))))))))
+
+==================
+collection-operators: elsewhere [doc]
+==================
+
+on click from elsewhere log "elsewhere"
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (expression
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+collection-operators: where filter (0.9.90) [doc]
+==================
+
+set evens to [1, 2, 3, 4] where it mod 2 is 0
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (array_literal
+                (expression
+                  (number))
+                (expression
+                  (number))
+                (expression
+                  (number))
+                (expression
+                  (number)))
+              (where_clause
+                (expression
+                  (comparison_expression
+                    (math_expression
+                      (special_identifier)
+                      (number))
+                    (comparison_operator)
+                    (number)))))))))))
+
+==================
+collection-operators: sorted by (0.9.90) [doc]
+==================
+
+set names to people sorted by its name
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (identifier)
+              (sorted_by_clause
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))))))))))
+
+==================
+collection-operators: mapped to (0.9.90) [doc]
+==================
+
+set ids to items mapped to its id
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (identifier)
+              (mapped_to_clause
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))))))))))
+
+==================
+collection-operators: split by (0.9.90) [doc]
+==================
+
+set words to "hello world" split by " "
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (string)
+              (split_by_clause
+                (expression
+                  (string))))))))))
+
+==================
+collection-operators: joined by (0.9.90) [doc]
+==================
+
+set csv to items joined by ", "
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (identifier)
+              (joined_by_clause
+                (expression
+                  (string))))))))))
+
+==================
+collection-operators: sorted by descending [doc]
+==================
+
+set sorted to <li/> sorted by its textContent descending
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (query_literal)
+              (sorted_by_clause
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))))))))))
+
+==================
+collection-operators: where matches [doc]
+==================
+
+set items to <li/> where it matches .active
+log items
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (query_literal)
+              (where_clause
+                (expression
+                  (comparison_expression
+                    (special_identifier)
+                    (comparison_operator)
+                    (class_literal))))))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)))))))
+
+==================
+collection-operators: mapped then joined into put [doc]
+==================
+
+set names to <li/> mapped to its textContent
+put names joined by ', ' into #output
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (query_literal)
+              (mapped_to_clause
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier))))))))
+      (command_statement
+        (put_command
+          (expression
+            (collection_expression
+              (identifier)
+              (joined_by_clause
+                (expression
+                  (string)))))
+          (expression
+            (id_literal)))))))
+
+==================
+collection-operators: split by on possessive [doc]
+==================
+
+set words to my value split by ' '
+put words.length + ' words' into the next <span/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (pronoun_possessive_primary
+                (identifier))
+              (split_by_clause
+                (expression
+                  (string)))))))
+      (command_statement
+        (put_command
+          (expression
+            (math_expression
+              (identifier)
+              (member_access
+                (identifier))
+              (string)))
+          (expression
+            (the_expression
+              (query_literal))))))))
+
+==================
+collection-operators: collection chain [doc]
+==================
+
+set items to <li/> where its textContent is not empty sorted by its textContent descending mapped to its textContent
+put items joined by ' | ' into #result
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (collection_expression
+              (collection_expression
+                (collection_expression
+                  (query_literal)
+                  (where_clause
+                    (expression
+                      (comparison_expression
+                        (pronoun_possessive_primary
+                          (identifier))
+                        (comparison_operator)
+                        (empty_value)))))
+                (sorted_by_clause
+                  (expression
+                    (pronoun_possessive_primary
+                      (identifier)))))
+              (mapped_to_clause
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier))))))))
+      (command_statement
+        (put_command
+          (expression
+            (collection_expression
+              (identifier)
+              (joined_by_clause
+                (expression
+                  (string)))))
+          (expression
+            (id_literal)))))))
+
+==================
+comparison-operator: in expression [doc]
+==================
+
+on click put 'Clicked!' into (<p/> in me).innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (query_literal)
+                      (in_expression
+                        (special_identifier))))
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+comparison-operator: in query [doc]
+==================
+
+log no .example in me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (unary_expression
+              (class_literal)
+              (in_expression
+                (special_identifier)))))))))
+
+==================
+comparison-operator: > comparison [doc]
+==================
+
+if x > 10
+  log x
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: is comparison [doc]
+==================
+
+if x is 1
+  log 'one'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is not [doc]
+==================
+
+if x is not 1
+  log 'not one'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: am comparison [doc]
+==================
+
+get chosenElement()
+if I am the result then remove me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (call_command
+          (expression
+            (identifier)
+            (argument_list))))
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (special_identifier)
+              (comparison_operator)
+              (the_expression
+                (special_identifier))))
+          (command_sequence
+            (command_statement
+              (remove_command
+                (expression
+                  (special_identifier))))))))))
+
+==================
+comparison-operator: match comparison [doc]
+==================
+
+if I match <:checked/> and the closest <form/> is <:focus/>
+  add .highlight to the closest <form/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (logical_expression
+              (comparison_expression
+                (special_identifier)
+                (comparison_operator)
+                (query_literal))
+              (comparison_expression
+                (the_expression
+                  (closest_expression
+                    (query_literal)))
+                (comparison_operator)
+                (query_literal))))
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))
+                (expression
+                  (the_expression
+                    (closest_expression
+                      (query_literal))))))))))))
+
+==================
+comparison-operator: contains comparison [doc]
+==================
+
+if it contains <:focus/>
+  log 'has focus'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (special_identifier)
+              (comparison_operator)
+              (query_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is greater than [doc]
+==================
+
+if @data-counter as Int is greater than 4
+  add @disabled
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (attribute_literal)
+              (as_expression
+                (identifier))
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (attribute_literal))))))))))
+
+==================
+comparison-operator: is less than [doc]
+==================
+
+if x is less than 5
+  log x
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: is empty [doc]
+==================
+
+if myArray is empty
+  log 'empty'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (empty_value)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is not empty [doc]
+==================
+
+if x is not empty
+  log x
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (empty_value)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: exists [doc]
+==================
+
+if x exists
+  log x
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (identifier)
+            (exists_expression))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: do not match [doc]
+==================
+
+if I do not match <:hover/>
+  log 'not hovering'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (special_identifier)
+              (comparison_operator)
+              (query_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: != operator [doc]
+==================
+
+if x != null log x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (null)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: <= operator [doc]
+==================
+
+if x <= 10 log x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: >= operator [doc]
+==================
+
+if x >= 10 log x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+comparison-operator: does not contain [doc]
+==================
+
+if str does not contain "foo" log "nope"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (string)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: includes [doc]
+==================
+
+if list includes item log "found"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is a [doc]
+==================
+
+if x is a String log "string"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is not a [doc]
+==================
+
+if x is not a Number log "not a number"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is in [doc]
+==================
+
+if x is in myArray log "found"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: equals [doc]
+==================
+
+if x equals y log "equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: really equals [doc]
+==================
+
+if x really equals y log "really equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is equal to [doc]
+==================
+
+if x is equal to y log "equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is not equal to [doc]
+==================
+
+if x is not equal to y log "not equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is really equal to [doc]
+==================
+
+if x is really equal to y log "really equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: operator === [doc]
+==================
+
+if x === y log "strict equal"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is not really equal to [doc]
+==================
+
+if x is not really equal to y log "nope"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is greater than or equal to [doc]
+==================
+
+if x is greater than or equal to 10 log "big"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is less than or equal to [doc]
+==================
+
+if x is less than or equal to 10 log "small"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: does not exist [doc]
+==================
+
+if x does not exist log "missing"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (not_exists_expression
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: starts with (0.9.90) [doc]
+==================
+
+if x starts with "foo" log "yes"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (string)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: ends with (0.9.90) [doc]
+==================
+
+if x ends with "bar" log "yes"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (string)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: is between (0.9.90) [doc]
+==================
+
+if n is between 1 and 10 log "in range"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (number)
+              (number)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: precedes (0.9.90) [doc]
+==================
+
+if #a precedes #b log "before"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (id_literal)
+              (comparison_operator)
+              (id_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: follows (0.9.90) [doc]
+==================
+
+if #a follows #b log "after"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (id_literal)
+              (comparison_operator)
+              (id_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: ignoring case (0.9.90) [doc]
+==================
+
+if str contains "HELLO" ignoring case log "match"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (string)
+              (ignoring_case)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+comparison-operator: query length comparison [ref]
+==================
+
+on click if <button/>.length > 1
+                   log 'found multiple buttons!'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (comparison_expression
+                    (query_literal)
+                    (member_access
+                      (identifier))
+                    (comparison_operator)
+                    (number)))
+                (command_sequence
+                  (command_statement
+                    (log_command
+                      (expression
+                        (string)))))))))))))
+
+==================
+comparison-operator: precede singular verb [ref]
+==================
+
+on click
+         if I precede #footer
+           log 'I am above the footer'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (comparison_expression
+                    (special_identifier)
+                    (comparison_operator)
+                    (id_literal)))
+                (command_sequence
+                  (command_statement
+                    (log_command
+                      (expression
+                        (string)))))))))))))
+
+==================
+comparison-operator: is not as boolean property test [ref]
+==================
+
+on click
+             if #agree is not checked
+               alert('Please agree to the terms')
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (comparison_expression
+                    (id_literal)
+                    (comparison_operator)
+                    (identifier)))
+                (command_sequence
+                  (command_statement
+                    (invocation_command
+                      (identifier)
+                      (argument_list
+                        (expression
+                          (string))))))))))))))
+
+==================
+comparison-operator: as inside between comparison [ref]
+==================
+
+on change
+            if my value as Int is between 1 and 100
+              remove .error from me
+            else
+              add .error to me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (if_statement
+                (expression
+                  (comparison_expression
+                    (pronoun_possessive_primary
+                      (identifier))
+                    (as_expression
+                      (identifier))
+                    (comparison_operator)
+                    (number)
+                    (number)))
+                (command_sequence
+                  (command_statement
+                    (remove_command
+                      (expression
+                        (class_literal))
+                      (expression
+                        (special_identifier)))))
+                (else_clause
+                  (command_sequence
+                    (command_statement
+                      (add_command
+                        (expression
+                          (class_literal))
+                        (expression
+                          (special_identifier))))))))))))))
+
+==================
+comparison-operator: in containment on string [ref]
+==================
+
+if "foo" in myArray
+  log 'yes'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (string)
+            (in_expression
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+cookies: symbol [doc]
+==================
+
+set cookies.myCookie to 'foo'
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier)
+            (member_access
+              (identifier)))
+          (expression
+            (string)))))))
+
+==================
+cookies: bracket notation [doc]
+==================
+
+set val to cookies['My-Cookie']
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (index_access
+              (expression
+                (string)))))))))
+
+==================
+cookies: clear) [doc]
+==================
+
+call cookies.clear()
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (call_command
+          (expression
+            (identifier)
+            (member_access
+              (identifier))
+            (argument_list)))))))
+
+==================
+cookies: clearAll) [doc]
+==================
+
+call cookies.clearAll()
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (call_command
+          (expression
+            (identifier)
+            (member_access
+              (identifier))
+            (argument_list)))))))
+
+==================
+cookies: iteration [ref]
+==================
+
+for c in cookies
+  log c.name, c.value
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (repeat_statement
+          (identifier)
+          (expression
+            (identifier))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier)
+                  (member_access
+                    (identifier)))
+                (expression
+                  (identifier)
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+cookies: attribute object [ref]
+==================
+
+set cookies['My-Cookie'] to {value: "true", maxAge: 600}
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier)
+            (index_access
+              (expression
+                (string))))
+          (expression
+            (object_literal
+              (object_pair
+                (identifier)
+                (expression
+                  (string)))
+              (object_pair
+                (identifier)
+                (expression
+                  (number))))))))))
+
+==================
+cookies: length and index [ref]
+==================
+
+log cookies.length
+log cookies[0]
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (identifier)
+            (member_access
+              (identifier)))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)
+            (index_access
+              (expression
+                (number)))))))))
+
+==================
+id-reference: id literal [doc]
+==================
+
+on click put 'Clicked!' into #example.innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (id_literal)
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+id-reference: dynamic id [doc]
+==================
+
+on click log #{myId}
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (templated_id_literal
+                    (expression
+                      (identifier))))))))))))
+
+==================
+it: / result [doc]
+==================
+
+fetch /data then log it
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (fetch_command
+          (naked_string)))
+      (command_statement
+        (log_command
+          (expression
+            (special_identifier)))))))
+
+==================
+it: as with article [ref]
+==================
+
+fetch /my-server/people as an Object
+put it into people
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (fetch_command
+          (naked_string)
+          (identifier)))
+      (command_statement
+        (put_command
+          (expression
+            (special_identifier))
+          (expression
+            (identifier)))))))
+
+==================
+logical-operator: and operator [doc]
+==================
+
+if x and y
+  log 'both'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (logical_expression
+              (identifier)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+logical-operator: or operator [doc]
+==================
+
+if x or y
+  log 'either'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (logical_expression
+              (identifier)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+logical-operator: not operator [doc]
+==================
+
+if not x
+  log 'falsy'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (unary_expression
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+logical-operator: am not [doc]
+==================
+
+if I am not .active log "not active"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (special_identifier)
+              (comparison_operator)
+              (class_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+logical-operator: does not include [doc]
+==================
+
+if list does not include item log "not found"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (comparison_expression
+              (identifier)
+              (comparison_operator)
+              (identifier)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+me: / my / I [doc]
+==================
+
+log me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (special_identifier)))))))
+
+==================
+me: alert possessive attribute [ref]
+==================
+
+on mouseover alert my @data-message
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)
+                (attribute_literal)))))))))
+
+==================
+no: expression [doc]
+==================
+
+if no element.children
+  log 'no children'
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (unary_expression
+              (identifier)
+              (member_access
+                (identifier))))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+no: in [doc]
+==================
+
+log no .example in me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (unary_expression
+              (class_literal)
+              (in_expression
+                (special_identifier)))))))))
+
+==================
+of: expression [doc]
+==================
+
+set x to {name: "Joe", age: 35}
+log the name of x
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (object_literal
+              (object_pair
+                (identifier)
+                (expression
+                  (string)))
+              (object_pair
+                (identifier)
+                (expression
+                  (number)))))))
+      (command_statement
+        (log_command
+          (expression
+            (of_expression
+              (the_expression
+                (identifier))
+              (identifier))))))))
+
+==================
+of: expression location [doc]
+==================
+
+reload() the location of the window
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (invocation_command
+          (identifier)
+          (argument_list)
+          (expression
+            (of_expression
+              (the_expression
+                (identifier))
+              (the_expression
+                (identifier)))))))))
+
+==================
+positional: first positional [doc]
+==================
+
+on click log the first <section/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (positional_expression
+                      (query_literal))))))))))))
+
+==================
+positional: last positional [doc]
+==================
+
+on click log last in me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (positional_expression
+                    (in_expression
+                      (special_identifier))))))))))))
+
+==================
+positional: random positional [doc]
+==================
+
+log random in myArr
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (positional_expression
+              (in_expression
+                (identifier)))))))))
+
+==================
+positional: first from [doc]
+==================
+
+log first from <div/>
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (positional_expression
+              (query_literal))))))))
+
+==================
+possessive: with 's [doc]
+==================
+
+on click put the window's location into me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (the_expression
+                    (identifier))
+                  (possessive_access
+                    (identifier)))
+                (expression
+                  (special_identifier))))))))))
+
+==================
+possessive: x's name [doc]
+==================
+
+log x's name
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (identifier)
+            (possessive_access
+              (identifier))))))))
+
+==================
+possessive: its [doc]
+==================
+
+set divs to <div/>
+set divParents to divs.parentElement
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (query_literal))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (identifier)
+            (member_access
+              (identifier))))))))
+
+==================
+possessive: pronoun my [doc]
+==================
+
+set my.style.color to 'red'
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (pronoun_possessive_primary
+              (identifier))
+            (member_access
+              (identifier)))
+          (expression
+            (string)))))))
+
+==================
+possessive: my property chain [doc]
+==================
+
+log my.style.color
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (pronoun_possessive_primary
+              (identifier))
+            (member_access
+              (identifier))))))))
+
+==================
+possessive: put into my.innerHTML [doc]
+==================
+
+put it into my.innerHTML
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (put_command
+          (expression
+            (special_identifier))
+          (expression
+            (pronoun_possessive_primary
+              (identifier))))))))
+
+==================
+possessive: attribute [doc]
+==================
+
+for anchor in <a/>
+  log the anchor's @href
+end
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (repeat_statement
+          (identifier)
+          (expression
+            (query_literal))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (identifier))
+                  (possessive_access
+                    (attribute_name)))))))))))
+
+==================
+possessive: attribute stringLike [doc]
+==================
+
+put #foo's attribute 'data-demo' into me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (put_command
+          (expression
+            (id_literal)
+            (possessive_access
+              (string_like
+                (string))))
+          (expression
+            (special_identifier)))))))
+
+==================
+query-reference: query literal [doc]
+==================
+
+on click put 'Clicked!' into <div/>.innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (query_literal)
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+query-reference: query with :not/>) [doc]
+==================
+
+on click put 'Clicked!' into <div:not(.example)/>.innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (query_literal)
+                  (member_access
+                    (identifier)))))))))))
+
+==================
+relative-positional: next relative [doc]
+==================
+
+on click add .focused to the next <div.header/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))
+                (expression
+                  (the_expression
+                    (query_literal)))))))))))
+
+==================
+relative-positional: previous relative [doc]
+==================
+
+on click log the previous <input/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (query_literal)))))))))))
+
+==================
+relative-positional: next output [doc]
+==================
+
+on click increment :x then put it into the next <output/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (generic_command
+                (identifier)
+                (identifier)))
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (the_expression
+                    (query_literal)))))))))))
+
+==================
+relative-positional: next from expression [doc]
+==================
+
+on click log the next <div/> from me
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (query_literal)
+                    (expression
+                      (special_identifier))))))))))))
+
+==================
+relative-positional: next within wrapping [doc]
+==================
+
+on click log the next <input/> from me within <form/> with wrapping
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (the_expression
+                    (query_literal)
+                    (expression
+                      (special_identifier))
+                    (expression
+                      (query_literal))))))))))))
+
+==================
+some: operator (0.9.90) [doc]
+==================
+
+if some <.results/> log "has results"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (if_statement
+          (expression
+            (some_expression
+              (query_literal)))
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (string))))))))))
+
+==================
+string: literal single-quoted [doc]
+==================
+
+set hello to 'hello'
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (string)))))))
+
+==================
+string: literal double-quoted [doc]
+==================
+
+set world to "world"
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (string)))))))
+
+==================
+string: template string [doc]
+==================
+
+set helloWorld to `${hello} ${world}`
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (backtick_string
+              (template_substitution
+                (interpolation_start)
+                (expression
+                  (identifier))
+                (interpolation_end))
+              (template_substitution
+                (interpolation_start)
+                (expression
+                  (identifier))
+                (interpolation_end)))))))))
+
+==================
+string: template with dollar shorthand [doc]
+==================
+
+on click set world to 'hyperscript'
+  put 'Hello $world' into my innerHTML
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (identifier))
+                (expression
+                  (string))))
+            (command_statement
+              (put_command
+                (expression
+                  (string))
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))))))))))
+
+==================
+style-ref: object with computed key]) [doc]
+==================
+
+set x to {foo:"bar", [computeKey()]: computeValue()}
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (object_literal
+              (object_pair
+                (identifier)
+                (expression
+                  (string)))
+              (object_pair
+                (computed_key
+                  (expression
+                    (identifier)
+                    (argument_list)))
+                (expression
+                  (identifier)
+                  (argument_list))))))))))
+
+==================
+style-ref: style literal [doc]
+==================
+
+on click toggle the *display of the next <p/>
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (toggle_command
+                (expression
+                  (of_expression
+                    (the_expression
+                      (style_property))
+                    (the_expression
+                      (query_literal))))))))))))
+
+==================
+style-ref: style hover pair with empty reset [ref]
+==================
+
+on mouseenter set *background-color to 'red'
+on mouseleave set *background-color to ''
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (style_property))
+                (expression
+                  (string)))))))
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (style_property))
+                (expression
+                  (string))))))))))
+
+==================
+style-ref: possessive style read [ref]
+==================
+
+log #box's *width
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (log_command
+          (expression
+            (id_literal)
+            (possessive_access
+              (style_property))))))))
+
+==================
+time-expression: time expression ms [doc]
+==================
+
+wait 200ms
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (wait_command
+          (time_literal
+            (duration)))))))
+
+==================
+time-expression: time expression seconds [doc]
+==================
+
+wait 2s
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (wait_command
+          (time_literal
+            (duration)))))))
+
+==================
+time-expression: css measurement [doc]
+==================
+
+set x to 10px
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (css_measurement)))))))
+
+==================
+time-expression: time milliseconds [doc]
+==================
+
+wait 500 milliseconds
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (wait_command
+          (time_literal
+            (duration
+              (number))))))))
+
+==================
+time-expression: time seconds [doc]
+==================
+
+wait 3 seconds
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (wait_command
+          (time_literal
+            (duration
+              (number))))))))
+
+==================
+time-expression: css measurement percent [doc]
+==================
+
+set x to 100%
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (css_measurement)))))))
+
+==================
+time-expression: em measurement (0.9.90) [doc]
+==================
+
+set x to 2em
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (css_measurement)))))))
+
+==================
+literals: number literal [doc]
+==================
+
+set x to 1
+set y to 3.14
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number)))))))
+
+==================
+literals: boolean literals [doc]
+==================
+
+set x to true
+set y to false
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (boolean))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (boolean)))))))
+
+==================
+literals: null literal [doc]
+==================
+
+set x to null
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (null)))))))
+
+==================
+literals: array literal [doc]
+==================
+
+set myArr to [1, 2, 3]
+log myArr[0]
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (array_literal
+              (expression
+                (number))
+              (expression
+                (number))
+              (expression
+                (number))))))
+      (command_statement
+        (log_command
+          (expression
+            (identifier)
+            (index_access
+              (expression
+                (number)))))))))
+
+==================
+literals: object literal [doc]
+==================
+
+set x to {name: "Joe", age: 35}
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (object_literal
+              (object_pair
+                (identifier)
+                (expression
+                  (string)))
+              (object_pair
+                (identifier)
+                (expression
+                  (number))))))))))
+
+==================
+literals: object literal with hyphens [doc]
+==================
+
+add { font-weight: bold } to the #element in me
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (add_command
+          (expression
+            (object_literal
+              (object_pair
+                (hyphenated_identifier)
+                (expression
+                  (identifier)))))
+          (expression
+            (the_expression
+              (id_literal))
+            (in_expression
+              (special_identifier))))))))
+
+==================
+math: addition [doc]
+==================
+
+set x to 10
+set y to 20
+set sum to x + y
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (number))))
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (math_expression
+              (identifier)
+              (identifier))))))))
+
+==================
+math: subtraction [doc]
+==================
+
+set diff to x - y
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (math_expression
+              (identifier)
+              (identifier))))))))
+
+==================
+math: multiplication [doc]
+==================
+
+set product to x * y
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (math_expression
+              (identifier)
+              (identifier))))))))
+
+==================
+math: mod keyword [doc]
+==================
+
+set x to 10 mod 3
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (math_expression
+              (number)
+              (number))))))))
+
+==================
+math: parenthesized math + (y * y)) [doc]
+==================
+
+set sumOfSquares to (x * x) + (y * y)
+
+---
+
+(source_file
+  (command_script
+    (command_sequence_top
+      (command_statement
+        (set_command
+          (expression
+            (identifier))
+          (expression
+            (math_expression
+              (parenthesized_expression
+                (expression
+                  (math_expression
+                    (identifier)
+                    (identifier))))
+              (parenthesized_expression
+                (expression
+                  (math_expression
+                    (identifier)
+                    (identifier)))))))))))
+
+==================
+magic-values: event [doc]
+==================
+
+on click log event
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (special_identifier))))))))))
+
+==================
+magic-values: target [doc]
+==================
+
+on click log target
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+magic-values: body [doc]
+==================
+
+on click log body
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+magic-values: sender magic value [doc]
+==================
+
+on myEvent log sender
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+magic-values: detail magic value [doc]
+==================
+
+on myEvent log detail
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (log_command
+                (expression
+                  (identifier))))))))))
+
+==================
+magic-values: clipboard magic value (0.9.90) [doc]
+==================
+
+on click set clipboard to "copied!"
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (string))))))))))
+
+==================
+magic-values: selection magic value (0.9.90) [doc]
+==================
+
+on click put selection into #out
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (put_command
+                (expression
+                  (special_identifier))
+                (expression
+                  (id_literal))))))))))
+
+==================
+cookbook: cook: concat two strings [doc]
+==================
+
+on click set my.innerText to #first.innerText + ' ' + #second.innerText
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))
+                (expression
+                  (math_expression
+                    (math_expression
+                      (id_literal)
+                      (member_access
+                        (identifier))
+                      (string))
+                    (id_literal)
+                    (member_access
+                      (identifier))))))))))))
+
+==================
+cookbook: cook: set indeterminate [doc]
+==================
+
+on load set my.indeterminate to true
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (set_command
+                (expression
+                  (pronoun_possessive_primary
+                    (identifier)))
+                (expression
+                  (boolean))))))))))
+
+==================
+cookbook: cook: drag start [doc]
+==================
+
+on dragstart call event.dataTransfer.setData('text/plain',target.textContent)
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (call_command
+                (expression
+                  (special_identifier)
+                  (member_access
+                    (identifier))
+                  (member_access
+                    (identifier))
+                  (argument_list
+                    (expression
+                      (string))
+                    (expression
+                      (identifier)
+                      (member_access
+                        (identifier)))))))))))))
+
+==================
+cookbook: cook: drag over halt [doc]
+==================
+
+on dragover or dragenter halt the event
+  then set the target's style.background to 'lightgray'
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier)))
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (halt_command
+                (expression
+                  (the_expression
+                    (special_identifier)))))
+            (command_statement
+              (set_command
+                (expression
+                  (the_expression
+                    (identifier))
+                  (possessive_access
+                    (identifier))
+                  (member_access
+                    (identifier)))
+                (expression
+                  (string))))))))))
+
+==================
+cookbook: cook: event filter altKey [doc]
+==================
+
+on click[event.altKey] remove .primary then settle then add .primary
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))
+            (filter_clause
+              (expression
+                (special_identifier)
+                (member_access
+                  (identifier))))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (remove_command
+                (expression
+                  (class_literal))))
+            (command_statement
+              (settle_command))
+            (command_statement
+              (add_command
+                (expression
+                  (class_literal))))))))))
+
+==================
+cookbook: cook: filter table rows [doc]
+==================
+
+on input
+  show <tbody tr/> in closest <table/>
+    when its textContent.toLowerCase() contains my value.toLowerCase()
+
+---
+
+(source_file
+  (feature_script
+    (feature_sequence
+      (on_feature
+        (event_spec
+          (event_binding
+            (event_name
+              (identifier))))
+        (feature_body
+          (command_sequence
+            (command_statement
+              (show_command
+                (expression
+                  (query_literal))
+                (expression
+                  (closest_expression
+                    (query_literal)))
+                (expression
+                  (comparison_expression
+                    (pronoun_possessive_primary
+                      (identifier))
+                    (member_access
+                      (identifier))
+                    (argument_list)
+                    (comparison_operator)
+                    (pronoun_possessive_primary
+                      (identifier))
+                    (member_access
+                      (identifier))
+                    (argument_list)))))))))))
